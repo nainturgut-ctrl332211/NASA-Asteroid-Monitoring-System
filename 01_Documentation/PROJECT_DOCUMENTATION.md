@@ -1,175 +1,203 @@
-# NASA Near-Earth Asteroid Monitoring & Collision Simulator
+# NASA Near-Earth Asteroid Monitoring System
+## Project Documentation
 
 ## 1. Project Introduction
 
-This project focuses on analyzing and monitoring Near-Earth Asteroids (NEAs) using NASA asteroid data, Python programming, data analysis, and applied mathematics.
+This project focuses on monitoring and visualizing Near-Earth Asteroids (NEAs) using NASA asteroid data, Python programming, data analysis, and applied mathematics.
 
-The project combines asteroid data processing with mathematical modeling and interactive visualization to explore asteroid characteristics, orbital behavior, positions, and movement.
+The system provides an interactive **2D asteroid orbital visualization** that helps users explore asteroid positions, orbital paths, movement directions, and related information.
 
-The objective is to connect theoretical mathematical concepts with practical applications in space science and computational simulation.
+The project connects theoretical mathematical concepts with practical applications in data science, computational mathematics, and space science.
 
 ## 2. Problem Statement
 
-NASA asteroid datasets contain numerous measurements and orbital characteristics. However, raw numerical data can be difficult to interpret without appropriate processing, analysis, and visualization.
+NASA asteroid datasets contain numerous numerical measurements and orbital characteristics. However, raw numerical data can be difficult to understand without appropriate processing, mathematical interpretation, and visualization.
 
-This project addresses this challenge by developing a system that processes asteroid information and presents it through mathematical computations and interactive visual simulations.
+This project addresses this challenge by developing a 2D asteroid monitoring system that transforms asteroid data into an interactive visual environment.
+
+Users can explore asteroid orbital paths, investigate their positions, and understand their movement through mathematical computations.
 
 ## 3. Project Objectives
 
 - Analyze NASA Near-Earth Asteroid data.
 - Process and organize asteroid measurements.
-- Explore important physical and orbital characteristics.
-- Apply matrices and vectors to computational modeling.
-- Calculate asteroid positions and movement.
-- Visualize asteroid orbital paths.
-- Develop an interactive asteroid monitoring and simulation environment.
-- Explore potential close-approach and collision scenarios through simplified mathematical models.
+- Explore asteroid physical and orbital characteristics.
+- Apply matrices and vectors in computational modeling.
+- Represent asteroid positions in a two-dimensional coordinate system.
+- Visualize asteroid orbital paths and movement directions.
+- Develop interactive asteroid monitoring functionality.
+- Make astronomical data easier to understand through visualization.
 
 ## 4. Dataset Description
 
-The project uses NASA Near-Earth Asteroid information.
+**Data source:** NASA Near-Earth Asteroid data.
 
-The processed dataset includes asteroid identifiers, physical measurements, close-approach information, and orbital properties.
+The project uses asteroid information containing physical measurements, orbital characteristics, and other astronomical attributes.
 
-Important fields used or considered in the analysis include:
+Depending on the selected dataset, relevant attributes may include:
 
-| Column | Description |
+| Attribute | Description |
 |---|---|
-| des | Asteroid designation |
-| cd | Close-approach date |
-| dist | Close-approach distance |
-| v_rel | Relative velocity |
-| diameter | Estimated asteroid diameter |
-| pha | Potentially hazardous asteroid indicator |
-| a | Orbital semi-major axis |
-| e | Orbital eccentricity |
+| Asteroid designation | Unique asteroid identification |
+| Diameter | Estimated asteroid diameter |
+| Semi-major axis | Size of the orbital ellipse |
+| Eccentricity | Shape of the orbit |
+| Inclination | Orbital tilt |
+| Close-approach distance | Distance during a close approach |
+| Relative velocity | Relative speed during a close approach |
+| Potentially hazardous indicator | Hazard classification information |
 
-The exact columns depend on the selected NASA dataset and merged CSV.
+The actual dataset columns depend on the uploaded NASA CSV.
 
 Dataset location: `02_Data/`
 
 ## 5. Data Processing and Analysis
 
-The project uses Python Pandas and NumPy for working with asteroid information.
+Python libraries are used to process and explore the asteroid dataset.
 
-The processing workflow includes:
+The workflow includes:
 
 1. Loading the asteroid dataset.
-2. Cleaning and standardizing column names.
-3. Handling missing or unavailable values.
+2. Examining dataset structure and columns.
+3. Handling missing values where necessary.
 4. Converting relevant measurements into numerical formats.
-5. Extracting asteroid characteristics.
-6. Selecting asteroid records for monitoring and visualization.
+5. Selecting asteroid records for visualization.
+6. Preparing orbital parameters for mathematical calculations.
 
 ## 6. Applied Mathematics
 
-Applied mathematics is an important part of this project.
+Applied mathematics is a central component of this project.
 
 ### 6.1 Vectors
 
-Vectors represent quantities that have both magnitude and direction.
+Vectors represent quantities with magnitude and direction.
 
-In the simulation, vectors are used to represent:
+In this project, vectors can represent:
 
 - Asteroid position.
 - Movement direction.
 - Velocity.
-- Changes in position over time.
+- Changes in position.
 
 A simplified position update is:
 
-P(t + Δt) = P(t) + VΔt
+\[
+P(t+\Delta t)=P(t)+V\Delta t
+\]
 
 Where:
 
-- P(t) = Current position.
-- V = Velocity vector.
-- Δt = Time interval.
+- \(P(t)\) = Current position.
+- \(V\) = Velocity vector.
+- \(\Delta t\) = Time interval.
 
 ### 6.2 Matrices
 
-Matrices are used to organize numerical transformations and calculations.
+Matrices organize and transform numerical coordinates.
 
-The simulation uses transformation matrices to manipulate asteroid coordinates.
+A two-dimensional rotation matrix is:
 
-A two-dimensional rotation around the Z-axis can be represented by:
+\[
+R(\theta)=
+\begin{bmatrix}
+\cos\theta & -\sin\theta\\
+\sin\theta & \cos\theta
+\end{bmatrix}
+\]
 
-Rz(θ) =
+The transformed position is:
 
-[ cos θ  -sin θ  0  0 ]
+\[
+P'=RP
+\]
 
-[ sin θ   cos θ  0  0 ]
+Where:
 
-[   0       0    1  0 ]
+- \(R\) = Rotation matrix.
+- \(P\) = Original position vector.
+- \(P'\) = Transformed position vector.
 
-[   0       0    0  1 ]
+Matrix multiplication allows mathematical transformations to be applied systematically to coordinate data.
 
-A translation matrix represents movement in three-dimensional space.
+### 6.3 Euclidean Distance
 
-These transformations can be combined through matrix multiplication:
+Euclidean distance calculates the separation between two points in a two-dimensional coordinate system.
 
-T = Translation × Rotation
+For:
 
-The homogeneous 4 × 4 matrix representation makes it possible to combine rotation and translation into a single transformation.
+\[
+A=(x_1,y_1), \quad B=(x_2,y_2)
+\]
 
-### 6.3 Distance Calculation
+The distance is:
 
-Euclidean distance is used to measure the separation between two positions.
+\[
+d=\sqrt{(x_2-x_1)^2+(y_2-y_1)^2}
+\]
 
-For two three-dimensional points:
+### 6.4 Orbital Mathematics
 
-A = (x1, y1, z1)
+Orbital characteristics such as semi-major axis and eccentricity can be used to represent elliptical orbital paths.
 
-B = (x2, y2, z2)
+The mathematical representation helps visualize the relationship between an asteroid and its orbital trajectory.
 
-Distance = √[(x2-x1)² + (y2-y1)² + (z2-z1)²]
+The actual calculations depend on the orbital model implemented in the source code.
 
-### 6.4 Collision Threshold
+## 7. System Architecture
 
-A simplified collision condition compares the distance between two objects with their combined radii.
+The project contains three main Python source files.
 
-Collision threshold = Earth radius + Asteroid radius
+### 7.1 main_g1.py
 
-This is an educational simulation condition, not a complete real-world impact prediction.
+This is the main Python application for the 2D asteroid monitoring and orbital visualization system.
 
-## 7. Simulation Development
+Its role is to:
 
-The project includes a three-dimensional simulation developed using Python and VPython.
+- Display the two-dimensional orbital environment.
+- Represent asteroid positions.
+- Visualize orbital paths.
+- Display movement direction.
+- Support interactive exploration of orbital locations and asteroid information.
 
-The simulation represents:
+### 7.2 math_engine.py
 
-- Earth.
-- Atmospheric visualization.
-- Asteroid position.
-- Asteroid trajectory.
-- Movement direction.
-- Live simulation status.
-- Start and pause controls.
-- Reset functionality.
-- Adjustable simulation parameters.
+This file contains mathematical functionality used by the main application.
 
-The simulation also uses numerical calculations to update object positions over time.
+Its role includes the mathematical calculations and coordinate operations required by the implemented visualization.
 
-## 8. Interactive Asteroid Visualization
+It connects applied mathematical concepts with the computational representation of asteroid movement and positions.
 
-The project also includes a two-dimensional asteroid orbital visualization developed using Streamlit and Plotly.
+### 7.3 data_loader_g1.py
 
-Its functionality includes:
+This file contains the Streamlit-based interactive data-loading and exploration application.
 
-- Loading the processed asteroid dataset.
-- Supporting dataset upload.
-- Selecting asteroid records.
-- Displaying orbital paths using orbital characteristics.
-- Visualizing asteroid positions.
-- Displaying selected asteroid properties.
+Its role is to:
 
-## 9. Mathematical Limitations
+- Load asteroid datasets.
+- Support CSV file uploads.
+- Process asteroid information.
+- Provide an interactive interface for exploring dataset information and visualizations.
 
-The simulation is an educational computational model.
+## 8. Two-Dimensional Visualization
 
-Its simplified calculations do not represent a complete professional orbital propagation system.
+The final system uses a two-dimensional visualization rather than a three-dimensional simulation.
 
-Accurate asteroid impact prediction requires more advanced orbital mechanics, gravitational modeling, uncertainty analysis, and validated observational data.
+The 2D environment represents asteroid orbital paths and positions on a coordinate plane.
+
+The visualization is intended to make orbital information easier to explore and understand.
+
+Interactive functionality includes exploring orbital locations and inspecting relevant asteroid information, according to the implemented application features.
+
+## 9. Project Workflow
+
+1. Obtain NASA Near-Earth Asteroid data.
+2. Load and prepare the dataset.
+3. Explore asteroid measurements and orbital characteristics.
+4. Apply mathematical computations.
+5. Use matrix and vector operations where required.
+6. Calculate and represent orbital positions.
+7. Display asteroid trajectories in a 2D environment.
+8. Explore the results through interactive visualization.
 
 ## 10. Technologies Used
 
@@ -177,32 +205,32 @@ Accurate asteroid impact prediction requires more advanced orbital mechanics, gr
 - NumPy
 - Pandas
 - Matplotlib
-- VPython
 - Streamlit
-- Plotly
+- Plotly (if used in the application)
 - Jupyter Notebook
-- NASA Near-Earth Asteroid Data
+- NASA Near-Earth Asteroid data
+- Applied Mathematics
+- Matrix and Vector Operations
 
-## 11. Project Workflow
+## 11. Mathematical and Scientific Limitations
 
-1. NASA asteroid data collection.
-2. Dataset preparation and preprocessing.
-3. Exploratory data analysis.
-4. Mathematical modeling.
-5. Matrix and vector computations.
-6. Simulation development.
-7. Interactive orbital visualization.
-8. Results and interpretation.
+The project is an educational data analysis and visualization system.
 
-## 12. Expected Learning Outcomes
+A two-dimensional orbital representation is a simplified visualization of astronomical motion. It does not fully represent three-dimensional orbital mechanics, gravitational perturbations, measurement uncertainties, or professional impact prediction.
 
-- Practical application of matrices and vectors.
-- Understanding numerical computation.
-- Experience with scientific visualization.
-- Working with real-world astronomical datasets.
-- Connecting data science with applied mathematics.
-- Understanding the fundamentals of computational simulation.
+Visualized orbital paths and calculated positions should not be treated as official NASA predictions.
+
+## 12. Learning Outcomes
+
+This project demonstrates the practical connection between:
+
+- Data Science and astronomical datasets.
+- Applied Mathematics and programming.
+- Matrix transformations and coordinate systems.
+- Vector mathematics and movement representation.
+- Python programming and scientific visualization.
+- Interactive data exploration and computational modeling.
 
 ## 13. Disclaimer
 
-This project is developed for educational and academic purposes. It is not an official NASA planetary defense system and must not be used to determine actual asteroid impact probabilities or predict real-world collisions.
+This project is developed for educational and academic purposes. It is not an official NASA monitoring system, professional orbital determination tool, or planetary defense system.
